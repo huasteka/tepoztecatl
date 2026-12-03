@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bundle exec rspec*)",
+      "Bash(bundle exec rails routes*)",
+      "Bash(bundle exec rails runner*)",
+      "Bash(bundle exec rake db:migrate*)",
+      "Bash(bundle exec rake db:create*)",
+      "Bash(RAILS_ENV=test bundle exec rake db:create*)",
+      "Bash(RAILS_ENV=test bundle exec rake db:migrate*)",
+      "Bash(bundle install*)",
+      "Bash(npm run apidoc*)",
+      "Bash(ruby -c *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/ruby-syntax-check.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
