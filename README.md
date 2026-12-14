@@ -1,12 +1,13 @@
 # Tepoztecatl
 
-[![CircleCI](https://dl.circleci.com/status-badge/img/gh/huasteka/tepoztecatl/tree/master.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/huasteka/tepoztecatl/tree/master)
+[![CircleCI](https://dl.circleci.com/status-badge/img/gh/huasteka/tepoztecatl/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/huasteka/tepoztecatl/tree/main)
+[![codecov](https://codecov.io/gh/huasteka/tepoztecatl/branch/main/graph/badge.svg)](https://codecov.io/gh/huasteka/tepoztecatl)
 
 Tepoztecatl is a simple open source API for optimal inventory control, developed with [Ruby on Rails](http://rubyonrails.org).
 
 ## Setup
 
-- [PostgreSQL](http://www.postgresql.org) 17
+- [PostgreSQL](http://www.postgresql.org) 19
 - [Ruby](https://www.ruby-lang.org/en) 4.0.10 (the exact version is in `.ruby-version`)
 - [Node.js](https://nodejs.org), only to build the API documentation
 

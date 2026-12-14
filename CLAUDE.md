@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Tepoztecatl is an API-only Rails 8.1 app (Ruby 4.0, PostgreSQL 17) for inventory control: storages, items, measure units, and stock operations (deposit / withdraw / transfer). It is a git submodule of the `ometeotl` orchestration repo (`../`), where `../docker-compose.yml` runs it as the `app-storage` service (host port 9702 → container 3000). Authentication tokens are issued by a separate service (Zacatzontli); this app only verifies them.
+Tepoztecatl is an API-only Rails 8.1 app (Ruby 4.0, PostgreSQL 19) for inventory control: storages, items, measure units, and stock operations (deposit / withdraw / transfer). It is a git submodule of the `ometeotl` orchestration repo (`../`), where `../docker-compose.yml` runs it as the `app-storage` service (host port 9702 → container 3000). Authentication tokens are issued by a separate service (Zacatzontli); this app only verifies them.
 
 The exact Ruby version is in `.ruby-version`, and the `Gemfile` requires that exact patch. Change it together with the images in `Dockerfile` and `.circleci/config.yml`.
 
@@ -28,7 +28,7 @@ npm run apidoc                            # build apiDoc HTML into ./public from
 ```sh
 docker network create tepoz-test
 docker run -d --rm --name tepoz-pg --network tepoz-test \
-  -e POSTGRES_USER=postgres -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine
+  -e POSTGRES_USER=postgres -e POSTGRES_HOST_AUTH_METHOD=trust postgres:19-alpine
 docker run --rm --network tepoz-test -v "$(pwd):/app" -w /app -v tepoz-bundle:/usr/local/bundle \
   -e RAILS_ENV=test -e DATABASE_HOST=tepoz-pg ruby:$(cat .ruby-version) \
   bash -c "bundle install && bundle exec rake db:create db:migrate && bundle exec rspec"
