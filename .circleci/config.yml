@@ -3,13 +3,14 @@ version: 2.1
 
 orbs:
   ruby: circleci/ruby@4.0.1
+  codecov: codecov/codecov@6.1.0
 
 jobs:
   build-and-test:
     docker:
       # Keep the Ruby patch version in step with .ruby-version, which must match exactly
       - image: cimg/ruby:4.0.10
-      - image: cimg/postgres:17.12
+      - image: cimg/postgres:19.0
         environment:
           POSTGRES_DB: tepoztecatl_test
           POSTGRES_USER: postgres
@@ -40,6 +41,12 @@ jobs:
       - run:
           name: "Run specs"
           command: bundle exec rspec
+      # The orb reads the upload token from CODECOV_TOKEN, which is set in the
+      # CircleCI project settings (never in this file).
+      - codecov/upload:
+          files: ./coverage/coverage.xml
+          disable_search: true
+          fail_on_error: true
 
 workflows:
   build-and-test-workflow:
