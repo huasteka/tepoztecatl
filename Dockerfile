@@ -1,29 +1,31 @@
 # syntax=docker/dockerfile:1
 
-FROM ruby:2.7.3-alpine
+FROM node:22-alpine AS docs
+WORKDIR /docs
+COPY package.json package-lock.json apidoc.json ./
+RUN npm ci --ignore-scripts
+COPY app ./app
+RUN npm run apidoc
 
-RUN apk add --update alpine-sdk postgresql-dev
+# Keep the patch version in step with .ruby-version, which must match exactly
+FROM ruby:4.0.10-alpine
 
-RUN apk add --update nodejs npm
+RUN apk add --no-cache build-base postgresql-dev tzdata yaml-dev
 
-RUN gem install pg -v '1.2.3'
+ENV APP_HOME=/home/tepoztecatl/app \
+    BUNDLE_WITHOUT=test
+WORKDIR $APP_HOME
 
-RUN gem install tzinfo -v '1.2.9' 
-
-ENV APP_HOME=/home/tepoztecatl/app
-
-RUN mkdir -p ${APP_HOME}
-
-WORKDIR ${APP_HOME}
+COPY Gemfile Gemfile.lock .ruby-version ./
+RUN bundle install --jobs 4 && rm -rf /usr/local/bundle/cache
 
 COPY . .
+COPY --from=docs /docs/public ./public
 
-RUN bundle install --no-cache
-
-RUN npm install && npm cache clean --force
-
-RUN rm -rf ${APP_HOME}/tmp/pids/server.pid
+RUN adduser -D app && chown -R app $APP_HOME
+USER app
 
 EXPOSE 3000
 
-CMD ["bundle", "exec", "rails", "server", "-b", "0.0.0.0"]
+# A pid file left over from a killed container would stop the server from starting
+CMD ["sh", "-c", "rm -f tmp/pids/server.pid && exec bundle exec rails server -b 0.0.0.0 -p 3000"]

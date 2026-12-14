@@ -1,0 +1,9 @@
+.git
+.claude
+.bundle
+coverage
+node_modules
+log/*
+tmp/*
+public/*
+!public/robots.txt
