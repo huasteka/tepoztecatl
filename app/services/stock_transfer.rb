@@ -1,6 +1,7 @@
 # Moves a quantity of an item from one storage to another, all or nothing
 class StockTransfer
-  def self.call(item_id:, from_storage_id:, to_storage_id:, quantity:)
+  # Missing values are left to the model validations to report
+  def self.call(item_id: nil, from_storage_id: nil, to_storage_id: nil, quantity: nil)
     new(item_id, from_storage_id, to_storage_id, quantity).call
   end
 

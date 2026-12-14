@@ -21,6 +21,7 @@ RSpec.describe 'Nested storages', type: :request do
     add_child parent.id, { name: 'No code' }
 
     expect(response).to have_http_status(422)
+    expect(json['errors'].pluck('title')).to eq([ 'Código não pode ficar em branco' ])
   end
 
   it 'answers 404 for an unknown parent' do

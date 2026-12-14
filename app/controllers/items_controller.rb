@@ -1,6 +1,6 @@
 class ItemsController < SecuredApplicationController
 
-  before_action :set_item, only: [:show, :update, :destroy]
+  before_action :set_item, only: %i[show update destroy]
 
 =begin
   @api {get} /items Fetch items list
@@ -14,9 +14,7 @@ class ItemsController < SecuredApplicationController
   @apiUse ResponsePagination
 =end
   def index
-    pagination = Pagination.new params
-    @items = Item.paginate(pagination.to_param).order({code: :desc})
-    render json: @items, meta: {pagination: pagination_meta(@items)}, each_serializer: SimpleItemSerializer, status: :ok
+    render_page Item.order(code: :desc), each_serializer: SimpleItemSerializer
   end
 
 =begin
@@ -30,8 +28,7 @@ class ItemsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def create
-    @item = Item.create!(item_params)
-    render json: @item, status: :created
+    render json: Item.create!(item_params), status: :created
   end
 
 =begin

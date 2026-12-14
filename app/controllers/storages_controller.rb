@@ -1,7 +1,6 @@
-
 class StoragesController < SecuredApplicationController
 
-  before_action :set_storage, only: [:show, :update, :destroy]
+  before_action :set_storage, only: %i[show update destroy]
 
 =begin
   @api {get} /storages Fetch storages list
@@ -15,9 +14,7 @@ class StoragesController < SecuredApplicationController
   @apiUse ResponsePagination
 =end
   def index
-    pagination = Pagination.new params
-    @storages = Storage.where({parent_id: nil}).includes(:children).order({code: :asc}).paginate(pagination.to_param)
-    render json: @storages, include: :children, meta: {pagination: pagination_meta(@storages)}, status: :ok
+    render_page Storage.where(parent_id: nil).includes(:children).order(code: :asc)
   end
 
 =begin
@@ -31,8 +28,7 @@ class StoragesController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def create
-    @storage = Storage.create!(storage_params)
-    render json: @storage, status: :created
+    render json: Storage.create!(storage_params), status: :created
   end
 
 =begin
@@ -90,9 +86,7 @@ class StoragesController < SecuredApplicationController
 =end
   def create_child
     parent_storage = Storage.find(params[:parent_id])
-    child_storage = parent_storage.children.build(storage_params)
-    parent_storage.save!
-    render json: child_storage, status: :created
+    render json: parent_storage.children.create!(storage_params), status: :created
   end
 
   private
