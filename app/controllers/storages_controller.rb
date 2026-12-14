@@ -16,7 +16,7 @@ class StoragesController < SecuredApplicationController
 =end
   def index
     pagination = Pagination.new params
-    @storages = Storage.where({parent_id: nil}).order({code: :asc}).paginate(pagination.to_param)
+    @storages = Storage.where({parent_id: nil}).includes(:children).order({code: :asc}).paginate(pagination.to_param)
     render json: @storages, include: :children, meta: {pagination: pagination_meta(@storages)}, status: :ok
   end
 
