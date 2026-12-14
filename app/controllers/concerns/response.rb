@@ -8,16 +8,24 @@ module Response
   class Pagination
     DEFAULT_CURRENT_PAGE = 1
     DEFAULT_PAGE_SIZE = 10
+    PAGE_RANGE = 1..1_000_000_000 # keeps the SQL offset within a bigint
+    PAGE_SIZE_RANGE = 1..100
 
     attr_reader :current_page, :page_size
 
     def initialize(params)
-      @current_page = params.fetch('current_page', DEFAULT_CURRENT_PAGE)
-      @page_size = params.fetch('page_size', DEFAULT_PAGE_SIZE)
+      @current_page = bounded_integer(params['current_page'], DEFAULT_CURRENT_PAGE, PAGE_RANGE)
+      @page_size = bounded_integer(params['page_size'], DEFAULT_PAGE_SIZE, PAGE_SIZE_RANGE)
     end
 
     def to_param
       { :page => @current_page, :per_page => @page_size }
+    end
+
+    private
+
+    def bounded_integer(value, default, range)
+      (Integer(value.to_s, 10, exception: false) || default).clamp(range)
     end
   end
 
