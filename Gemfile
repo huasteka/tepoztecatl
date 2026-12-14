@@ -1,22 +1,24 @@
 source 'https://rubygems.org'
 
-ruby '>= 3.4'
+ruby file: '.ruby-version'
 
-gem 'rails', '~> 8.0.0'
-gem 'pg', '~> 1.5'
+gem 'rails', '~> 8.1.0'
+gem 'pg', '~> 1.6'
 gem 'puma', '>= 6'
 gem 'active_model_serializers', '~> 0.10.15'
 gem 'will_paginate', '~> 4.0'
 gem 'jwt', '~> 3.0'
 gem 'rack-cors'
 gem 'bootsnap', require: false
-gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
+gem 'tzinfo-data', platforms: %i[windows jruby]
 
 group :development, :test do
-  gem 'debug', platforms: %i[mri mingw x64_mingw]
-  gem 'rspec-rails'
+  gem 'debug', platforms: %i[mri windows], require: 'debug/prelude'
+  gem 'rspec-rails', '~> 8.0'
   gem 'factory_bot_rails'
-  gem 'faker', '>= 3.0'
+  gem 'faker', '~> 3.0'
+  gem 'rubocop-rails-omakase', require: false
+  gem 'brakeman', require: false
 end
 
 group :test do
