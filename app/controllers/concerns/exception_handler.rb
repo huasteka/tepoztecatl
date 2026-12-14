@@ -28,7 +28,7 @@ module ExceptionHandler
   end
 
   def is_unprocessable_entity(exception)
-    render json: ValidationErrorSerializer.new(exception).serialize(:unprocessable_entity), status: :unprocessable_entity
+    render json: ValidationErrorSerializer.new(exception).serialize(:unprocessable_content), status: :unprocessable_content
   end
 
 end
