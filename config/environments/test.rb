@@ -1,4 +1,7 @@
 Rails.application.configure do
+  # Same default as Zacatzontli (zacatzontli/jwt.js), so local tokens verify across services
+  config.x.jwt_secret ||= '89c6d2bb0ca4c2e41d990ba4650409fe881c797b172db8712e5a3b8a0f3413ce3a1ce790f98e0aa88b8e4583db6e12803f3a2b77908fb4a8e28c3e3316b125f0'
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # The test environment is used exclusively to run your application's
