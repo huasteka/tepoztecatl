@@ -22,12 +22,7 @@
 pt:
   exception:
     messages:
-      not_found: Sinto muito, %{record} não foi encontrado
-      invalid_credential: Credenciais inválidas
-      invalid_token: Token inválido
       missing_token: Token não foi encontrado
-      unauthorized: Requisição não autorizada
-      expired_token: Sinto muito, mas seu token está expirado
   activerecord:
     attributes:
       storage:
