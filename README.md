@@ -6,8 +6,9 @@ Tepoztecatl is a simple open source API for optimal inventory control, developed
 
 ## Setup
 
-- [PostgreSQL](http://www.postgresql.org) (>= 9.3)
-- [Ruby](https://www.ruby-lang.org/en) (>= 2.7.3)
+- [PostgreSQL](http://www.postgresql.org) 17
+- [Ruby](https://www.ruby-lang.org/en) 4.0.10 (the exact version is in `.ruby-version`)
+- [Node.js](https://nodejs.org), only to build the API documentation
 
 After installing **Ruby**, open a terminal and run this command to install [Bundler](http://bundler.io/):
 
@@ -25,41 +26,34 @@ cd tepoztecatl
 bundle install
 ```
 
-To serve the project run: `rails s` the application will be served at `http://localhost:9702`.
+To serve the project run `bundle exec rails s`; the application will be served at `http://localhost:3000`.
 
 ## Configuration
 
-To configure database credentials modify `config/database.yml` file:
+The development and production databases are configured with environment variables:
+`DATABASE_HOST`, `DATABASE_NAME`, `DATABASE_USERNAME` and `DATABASE_PASSWORD`.
 
-```yml
-[environment]:
-  <<: *default
-  database: [database_name]
-  username: [database_user]
-  password: [database_password]
-```
+`JWT_SECRET_KEY` must match the secret of the service that issues the tokens. It has a
+default in development and test, and is required in production, together with `SECRET_KEY_BASE`.
 
-To run the database migrations, open a terminal and execute:
+To create the database and run the migrations:
 
 ```sh
-rake db:create
-rake db:migrate
+bundle exec rails db:create db:migrate
 ```
 
 ## Tests
 
-To execute all tests, open a terminal and execute:
-
 ```sh
 bundle exec rspec
+bundle exec rubocop
+bundle exec brakeman
 ```
 
 ## Run
 
-To run the application, open a terminal and execute:
-
 ```sh
-rails s
+bundle exec rails s
 ```
 
 ## License
