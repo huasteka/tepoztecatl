@@ -1,5 +1,4 @@
 class ItemsController < SecuredApplicationController
-
   before_action :set_item, only: %i[show update destroy]
 
 =begin
@@ -92,5 +91,4 @@ class ItemsController < SecuredApplicationController
   def set_item
     @item = Item.find(params[:id])
   end
-
 end

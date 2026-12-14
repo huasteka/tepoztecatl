@@ -1,6 +1,6 @@
 class JsonWebToken
   # Zacatzontli (jsonwebtoken / passport-jwt) signs HS256
-  ALGORITHM = 'HS256'.freeze
+  ALGORITHM = "HS256".freeze
 
   def self.encode(payload, expires_at = 24.hours.from_now)
     JWT.encode(payload.merge(exp: expires_at.to_i), secret, ALGORITHM)

@@ -1,0 +1,11 @@
+# Omakase Ruby styling for Rails: https://github.com/rails/rubocop-rails-omakase
+inherit_gem:
+  rubocop-rails-omakase: rubocop.yml
+
+AllCops:
+  Exclude:
+    # Already applied to real databases, so they are never edited. Inherited
+    # excludes (vendor, node_modules) are kept by listing them here.
+    - "db/migrate/2017*.rb"
+    - "vendor/**/*"
+    - "node_modules/**/*"

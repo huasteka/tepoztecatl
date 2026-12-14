@@ -4,7 +4,7 @@ require 'rails_helper'
 RSpec.describe 'Content negotiation', type: :request do
   let(:user_id) { 1 }
 
-  ['application/json', 'application/vnd.api+json'].each do |content_type|
+  [ 'application/json', 'application/vnd.api+json' ].each do |content_type|
     it "reads a #{content_type} request body and answers with JSON:API" do
       post '/api/measure_units',
            params: { name: 'Kilogram', acronym: 'kg' }.to_json,

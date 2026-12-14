@@ -8,7 +8,6 @@
   @apiSuccess {String} links.last
 =end
 class SecuredApplicationController < ApplicationController
-
   before_action :authorize_request
 
   private
@@ -18,5 +17,4 @@ class SecuredApplicationController < ApplicationController
   def authorize_request
     @current_user_id = AuthorizeApiRequest.new(request.headers).call
   end
-
 end

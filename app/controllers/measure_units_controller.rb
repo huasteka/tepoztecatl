@@ -1,5 +1,4 @@
 class MeasureUnitsController < SecuredApplicationController
-
   before_action :set_measure_unit, only: %i[show update destroy]
 
 =begin
@@ -54,7 +53,7 @@ class MeasureUnitsController < SecuredApplicationController
   @apiUse MeasureUnitRequestBody
   @apiUse MeasureUnitModel
   @apiUse ErrorHandler
-=end  
+=end
   def update
     @measure_unit.update!(measure_unit_params)
     head :no_content
@@ -88,5 +87,4 @@ class MeasureUnitsController < SecuredApplicationController
   def set_measure_unit
     @measure_unit = MeasureUnit.find(params[:id])
   end
-
 end

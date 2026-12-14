@@ -29,7 +29,7 @@ RSpec.describe 'Operations API', type: :request do
     end
 
     context 'when request is invalid' do
-      before { post '/api/operations/stocks/deposit', params: {operation: {quantity: 15}}, headers: headers }
+      before { post '/api/operations/stocks/deposit', params: { operation: { quantity: 15 } }, headers: headers }
 
       it 'returns status code 422' do
         expect(response).to have_http_status(422)
@@ -64,7 +64,7 @@ RSpec.describe 'Operations API', type: :request do
     end
 
     context 'when request is invalid' do
-      before { post '/api/operations/stocks/withdraw', params: {operation: {quantity: 20}}, headers: headers }
+      before { post '/api/operations/stocks/withdraw', params: { operation: { quantity: 20 } }, headers: headers }
 
       it 'returns status code 422' do
         expect(response).to have_http_status(422)
@@ -94,7 +94,7 @@ RSpec.describe 'Operations API', type: :request do
   describe 'POST /api/operations/stocks/:stock_id/set_minimum' do
     let(:valid_stock) { create(:stock) }
     let(:stock_id) { valid_stock.id }
-    let(:valid_request) { { minimum_quantity: 2} }
+    let(:valid_request) { { minimum_quantity: 2 } }
 
     context 'when request is valid' do
       before { post "/api/operations/stocks/#{stock_id}/set_minimum", params: valid_request, headers: headers }

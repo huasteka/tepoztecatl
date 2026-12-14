@@ -13,16 +13,16 @@ module ControllerSpecHelper
   # Return valid headers
   def valid_headers
     {
-        :authorization => token_generator(user_id),
-        :content_type => 'application/json'
+        authorization: token_generator(user_id),
+        content_type: 'application/json'
     }
   end
 
   # Return invalid headers
   def invalid_headers
     {
-        :authorization => nil,
-        :content_type => 'application/json'
+        authorization: nil,
+        content_type: 'application/json'
     }
   end
 end

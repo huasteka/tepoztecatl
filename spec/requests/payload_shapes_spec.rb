@@ -66,7 +66,7 @@ RSpec.describe 'API payload shapes', type: :request do
     expect(resource['attributes'].keys).to contain_exactly('code', 'name', 'children')
     child = resource['attributes']['children'].first
     expect(child.keys).to contain_exactly('id', 'code', 'name', 'parent_id')
-    expect(child.values_at('code', 'name', 'parent_id')).to eq(['S-2', 'Shelf', storage.id])
+    expect(child.values_at('code', 'name', 'parent_id')).to eq([ 'S-2', 'Shelf', storage.id ])
   end
 
   it 'keeps the stock shape returned by a deposit' do
@@ -97,7 +97,7 @@ RSpec.describe 'API payload shapes', type: :request do
 
     expect(response).to have_http_status(422)
     expect(json['errors'].first.keys).to contain_exactly('status', 'title', 'detail')
-    expect(json['errors'].first.values_at('status', 'title')).to eq([422, 'Sigla não pode ficar em branco'])
+    expect(json['errors'].first.values_at('status', 'title')).to eq([ 422, 'Sigla não pode ficar em branco' ])
   end
 
   it 'keeps the not found error shape' do
@@ -111,13 +111,13 @@ RSpec.describe 'API payload shapes', type: :request do
     get '/api/items'
 
     expect(response).to have_http_status(401)
-    expect(json).to eq('errors' => [{ 'status' => 401, 'title' => 'Token não foi encontrado' }])
+    expect(json).to eq('errors' => [ { 'status' => 401, 'title' => 'Token não foi encontrado' } ])
   end
 
   it 'keeps the unknown route error shape' do
     fetch '/api/nothing'
 
     expect(response).to have_http_status(404)
-    expect(json).to eq('errors' => [{ 'status' => 404, 'title' => 'Not Found' }])
+    expect(json).to eq('errors' => [ { 'status' => 404, 'title' => 'Not Found' } ])
   end
 end

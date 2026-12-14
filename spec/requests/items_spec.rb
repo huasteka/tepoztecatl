@@ -71,7 +71,7 @@ RSpec.describe 'Item API', type: :request do
     end
 
     context 'when the request is invalid' do
-      before { post '/api/items', params: {code: 'Fail', input_quantity: 1.0, output_quantity: 5.0}, headers: headers }
+      before { post '/api/items', params: { code: 'Fail', input_quantity: 1.0, output_quantity: 5.0 }, headers: headers }
 
       it 'returns status code 422' do
         expect(response).to have_http_status(422)
@@ -80,7 +80,7 @@ RSpec.describe 'Item API', type: :request do
   end
 
   describe 'PUT /api/items/:item_id' do
-    let(:valid_attributes) { {name: 'Updated', code: 'Updated'} }
+    let(:valid_attributes) { { name: 'Updated', code: 'Updated' } }
 
     context 'when the record exists' do
       before { put "/api/items/#{item_id}", params: valid_attributes, headers: headers }

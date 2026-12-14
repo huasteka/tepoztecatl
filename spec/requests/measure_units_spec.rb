@@ -45,7 +45,7 @@ RSpec.describe 'Measure Units API', type: :request do
   end
 
   describe 'POST /api/measure_units' do
-    let(:valid_attributes) { {name: 'First', acronym: '1ST'} }
+    let(:valid_attributes) { { name: 'First', acronym: '1ST' } }
 
     context 'when the request is valid' do
       before { post '/api/measure_units', params: valid_attributes, headers: headers }
@@ -61,7 +61,7 @@ RSpec.describe 'Measure Units API', type: :request do
     end
 
     context 'when the request is invalid' do
-      before { post '/api/measure_units', params: {name: 'Fail'}, headers: headers }
+      before { post '/api/measure_units', params: { name: 'Fail' }, headers: headers }
 
       it 'returns status code 422' do
         expect(response).to have_http_status(422)
@@ -70,7 +70,7 @@ RSpec.describe 'Measure Units API', type: :request do
   end
 
   describe 'PUT /api/measure_units/:measure_unit_id' do
-    let(:valid_attributes) { {name: 'Second', acronym: '2ND'} }
+    let(:valid_attributes) { { name: 'Second', acronym: '2ND' } }
 
     context 'when the record exists' do
       before { put "/api/measure_units/#{measure_unit_id}", params: valid_attributes, headers: headers }

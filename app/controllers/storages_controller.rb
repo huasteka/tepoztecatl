@@ -1,5 +1,4 @@
 class StoragesController < SecuredApplicationController
-
   before_action :set_storage, only: %i[show update destroy]
 
 =begin
@@ -103,5 +102,4 @@ class StoragesController < SecuredApplicationController
   def set_storage
     @storage = Storage.find(params[:id])
   end
-
 end
