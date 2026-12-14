@@ -1,21 +1,20 @@
 class JsonWebToken
-  # Secret to encode and decode token
-  HMAC_SECRET_KEY = Rails.application.secrets.secret_key_base
+  # Zacatzontli (jsonwebtoken / passport-jwt) signs HS256
+  ALGORITHM = "HS256".freeze
 
-  def self.encode(payload, expiry = 24.hours.from_now)
-    # Set expiry to 24 hours from creation time
-    payload[:exp] = expiry.to_i
-    # Sign token with application secret
-    JWT.encode(payload, HMAC_SECRET_KEY)
+  def self.encode(payload, expires_at = 24.hours.from_now)
+    JWT.encode(payload.merge(exp: expires_at.to_i), secret, ALGORITHM)
   end
 
   def self.decode(token)
-    # Get payload; first index in decoded Array
-    body = JWT.decode(token, HMAC_SECRET_KEY, true)[0]
-    HashWithIndifferentAccess.new body
-    # Rescue from expiry exception
-  rescue JWT::ExpiredSignature, JWT::VerificationError => exception
-    # Raise custom error to be handled by custom handler
-    raise ExceptionHandler::InvalidToken, exception.message
+    payload, _header = JWT.decode(token, secret, true, algorithm: ALGORITHM)
+    payload.with_indifferent_access
+  rescue JWT::DecodeError => e # parent of expired, bad signature and malformed
+    raise ExceptionHandler::InvalidToken, e.message
   end
+
+  def self.secret
+    Rails.configuration.x.jwt_secret
+  end
+  private_class_method :secret
 end

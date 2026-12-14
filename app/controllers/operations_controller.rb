@@ -1,8 +1,6 @@
 class OperationsController < SecuredApplicationController
-  include TransferService
-
-  before_action :set_stock, only: [:deposit, :withdraw]
-  before_action :set_stock_by_id, only: [:set_minimum_stock]
+  before_action :set_stock, only: %i[deposit withdraw]
+  before_action :set_stock_by_id, only: :set_minimum_stock
 
 =begin
   @api {post} /operations/stocks/deposit Deposit into stock
@@ -15,8 +13,7 @@ class OperationsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def deposit
-    create_operation(:deposit)
-    render json: @stock, status: :created
+    move_stock(:deposit)
   end
 
 =begin
@@ -30,8 +27,7 @@ class OperationsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def withdraw
-    create_operation(:withdraw)
-    render json: @stock, status: :created
+    move_stock(:withdraw)
   end
 
 =begin
@@ -45,8 +41,7 @@ class OperationsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def set_minimum_stock
-    @stock.minimum_quantity = params.permit(:minimum_quantity)[:minimum_quantity]
-    @stock.save!
+    @stock.update!(minimum_quantity: params.permit(:minimum_quantity)[:minimum_quantity])
     head :no_content
   end
 
@@ -64,13 +59,12 @@ class OperationsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def transfer
-    params.require(:transfer).permit(:from_storage_id, :to_storage_id, :item_id, :quantity)
-    handle_transfer(params[:transfer])
+    StockTransfer.call(**transfer_params)
     head :no_content
   end
 
 =begin
-  @api {post} /operations/stocks/history Fetch the history of stock operations
+  @api {get} /operations/stocks/history Fetch the history of stock operations
   @apiVersion 1.0.0
   @apiGroup Operations
   @apiName FetchOperationHistory
@@ -83,26 +77,16 @@ class OperationsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def history
-    pagination = Pagination.new params
-    operations = Operation.joins(stock: [:storage, :item])
-    operations = operations.where({stocks: {storage_id: params[:storage_id]}}) if params[:storage_id].present?
-    operations = operations.paginate(pagination.to_param).order(created_at: :desc)
-    render json: operations,
-           meta: {pagination: pagination_meta(operations)},
-           each_serializer: OperationSerializer,
-           status: :ok
+    operations = Operation.joins(stock: %i[storage item]).preload(stock: %i[storage item])
+    operations = operations.where(stocks: { storage_id: params[:storage_id] }) if params[:storage_id].present?
+    render_page operations.order(created_at: :desc), each_serializer: OperationSerializer
   end
 
   private
 
-  def create_operation(type)
-    operation = Operation.create!(operation_type: type, stock: @stock, quantity: params[:operation][:quantity])
-    if operation.deposit?
-      @stock.quantity += operation.quantity
-    else
-      @stock.quantity -= operation.quantity
-    end
-    @stock.save!
+  def move_stock(type)
+    StockMovement.call(stock: @stock, type: type, quantity: operation_params[:quantity])
+    render json: @stock, status: :created
   end
 
 =begin
@@ -113,13 +97,18 @@ class OperationsController < SecuredApplicationController
   @apiBody {Number} operation.quantity
 =end
   def set_stock
-    params.require(:operation).permit(:storage_id, :item_id, :quantity)
-    operation = params[:operation]
-    @stock = Stock.find_or_create_stock(operation[:storage_id], operation[:item_id])
+    @stock = Stock.for(operation_params[:storage_id], operation_params[:item_id])
   end
 
   def set_stock_by_id
-    @stock = Stock.find(params[:stock_id]);
+    @stock = Stock.find(params[:stock_id])
   end
 
+  def operation_params
+    params.expect(operation: %i[storage_id item_id quantity])
+  end
+
+  def transfer_params
+    params.expect(transfer: %i[from_storage_id to_storage_id item_id quantity]).to_h.symbolize_keys
+  end
 end

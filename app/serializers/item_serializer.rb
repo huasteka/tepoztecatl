@@ -17,7 +17,7 @@
   @apiSuccess {Number} data.relationships.output_measure_unit.data.id
   @apiSuccess {String} data.relationships.output_measure_unit.data.type
 =end
-class ItemSerializer < ActiveModel::Serializer
+class ItemSerializer < ApplicationSerializer
   attributes :code, :name, :input_quantity, :output_quantity
 
   belongs_to :input_measure_unit

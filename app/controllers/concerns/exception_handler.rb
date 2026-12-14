@@ -1,34 +1,42 @@
+# Turns the exceptions the API raises on purpose into JSON error responses
 module ExceptionHandler
   extend ActiveSupport::Concern
 
-  # Define custom error subclasses - rescue catches StandardErrors
   class AuthenticationError < StandardError; end
   class MissingToken < StandardError; end
   class InvalidToken < StandardError; end
 
-  include Response
-
   included do
-    rescue_from ExceptionHandler::AuthenticationError, with: :is_unauthorized
-    rescue_from ExceptionHandler::MissingToken, with: :is_unauthorized
-    rescue_from ExceptionHandler::InvalidToken, with: :is_unauthorized
-
-    rescue_from ActiveRecord::RecordNotFound, with: :is_not_found
-    rescue_from ActiveRecord::RecordInvalid, with: :is_unprocessable_entity
+    rescue_from AuthenticationError, MissingToken, InvalidToken, with: :render_unauthorized
+    rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
+    rescue_from ActiveRecord::RecordInvalid, with: :render_unprocessable_entity
+    rescue_from ActiveRecord::RecordNotDestroyed, with: :render_record_not_destroyed
   end
 
   private
 
-  def is_unauthorized(exception)
-    render :json => {:errors => [{:status => 401, :title => exception.message}]}, :status => :unauthorized
+  def render_unauthorized(exception)
+    render_error(:unauthorized, exception.message)
   end
 
-  def is_not_found(exception)
-    render :json => {:errors => [{:status => 404, :title => exception.message}]}, :status => :not_found
+  def render_not_found(exception)
+    render_error(:not_found, exception.message)
   end
 
-  def is_unprocessable_entity(exception)
-    render json: ValidationErrorSerializer.new(exception).serialize(:unprocessable_entity), status: :unprocessable_entity
+  def render_unprocessable_entity(exception)
+    render_validation_errors(exception.record, exception.message)
   end
 
+  def render_record_not_destroyed(exception)
+    render_validation_errors(exception.record, exception.message)
+  end
+
+  def render_validation_errors(record, detail)
+    status = :unprocessable_content
+    render json: ValidationErrorSerializer.new(record, detail).serialize(status), status: status
+  end
+
+  def render_error(status, title)
+    render json: { errors: [ { status: Rack::Utils.status_code(status), title: title } ] }, status: status
+  end
 end

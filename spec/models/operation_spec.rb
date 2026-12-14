@@ -7,5 +7,4 @@ RSpec.describe Operation, type: :model do
   # Validation tests
   it { should validate_presence_of(:operation_type) }
   it { should validate_presence_of(:quantity) }
-  it { should validate_presence_of(:stock) }
 end

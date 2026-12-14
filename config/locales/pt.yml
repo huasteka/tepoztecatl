@@ -22,26 +22,25 @@
 pt:
   exception:
     messages:
-      not_found: Sinto muito, %{record} não foi encontrado
-      invalid_credential: Credenciais inválidas
-      invalid_token: Token inválido
       missing_token: Token não foi encontrado
-      unauthorized: Requisição não autorizada
-      expired_token: Sinto muito, mas seu token está expirado
   activerecord:
     attributes:
       storage:
         code: Código
         name: Nome
+        stocks: estoques
       measure_unit:
         acronym: Sigla
         name: Nome
+        input_items: itens de entrada
+        output_items: itens de saída
       item:
         code: Código
         input_quantity: Quantidade de entrada
         output_quantity: Quantidade de saída
         input_measure_unit: Unidade de medida de entrada
         output_measure_unit: Unidade de medida de saída
+        stocks: estoques
       stock:
         storage: Armazenamento
         item: Item

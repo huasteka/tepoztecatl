@@ -1,6 +1,5 @@
 class MeasureUnitsController < SecuredApplicationController
-
-  before_action :set_measure_unit, only: [:show, :update, :destroy]
+  before_action :set_measure_unit, only: %i[show update destroy]
 
 =begin
   @api {get} /measure_units Fetch measure units list
@@ -14,9 +13,7 @@ class MeasureUnitsController < SecuredApplicationController
   @apiUse ResponsePagination
 =end
   def index
-    pagination = Pagination.new params
-    @measure_units = MeasureUnit.paginate(pagination.to_param).order({acronym: :asc})
-    render json: @measure_units, meta: {pagination: pagination_meta(@measure_units)}, status: :ok
+    render_page MeasureUnit.order(acronym: :asc)
   end
 
 =begin
@@ -30,8 +27,7 @@ class MeasureUnitsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def create
-    @measure_unit = MeasureUnit.create!(measure_unit_params)
-    render json: @measure_unit, status: :created
+    render json: MeasureUnit.create!(measure_unit_params), status: :created
   end
 
 =begin
@@ -57,9 +53,9 @@ class MeasureUnitsController < SecuredApplicationController
   @apiUse MeasureUnitRequestBody
   @apiUse MeasureUnitModel
   @apiUse ErrorHandler
-=end  
+=end
   def update
-    @measure_unit.update(measure_unit_params)
+    @measure_unit.update!(measure_unit_params)
     head :no_content
   end
 
@@ -73,7 +69,7 @@ class MeasureUnitsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def destroy
-    @measure_unit.destroy
+    @measure_unit.destroy!
     head :no_content
   end
 
@@ -91,5 +87,4 @@ class MeasureUnitsController < SecuredApplicationController
   def set_measure_unit
     @measure_unit = MeasureUnit.find(params[:id])
   end
-
 end
