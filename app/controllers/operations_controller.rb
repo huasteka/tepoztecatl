@@ -64,8 +64,7 @@ class OperationsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def transfer
-    params.require(:transfer).permit(:from_storage_id, :to_storage_id, :item_id, :quantity)
-    handle_transfer(params[:transfer])
+    handle_transfer(params.expect(transfer: [ :from_storage_id, :to_storage_id, :item_id, :quantity ]))
     head :no_content
   end
 
@@ -96,7 +95,7 @@ class OperationsController < SecuredApplicationController
   private
 
   def create_operation(type)
-    operation = Operation.create!(operation_type: type, stock: @stock, quantity: params[:operation][:quantity])
+    operation = Operation.create!(operation_type: type, stock: @stock, quantity: operation_params[:quantity])
     if operation.deposit?
       @stock.quantity += operation.quantity
     else
@@ -113,9 +112,11 @@ class OperationsController < SecuredApplicationController
   @apiBody {Number} operation.quantity
 =end
   def set_stock
-    params.require(:operation).permit(:storage_id, :item_id, :quantity)
-    operation = params[:operation]
-    @stock = Stock.find_or_create_stock(operation[:storage_id], operation[:item_id])
+    @stock = Stock.find_or_create_stock(operation_params[:storage_id], operation_params[:item_id])
+  end
+
+  def operation_params
+    params.expect(operation: [ :storage_id, :item_id, :quantity ])
   end
 
   def set_stock_by_id
