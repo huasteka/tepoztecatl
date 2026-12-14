@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe AuthorizeApiRequest do
   let(:user_id) { Faker::Number.digit % 2 }
   # Mock `Authorization` header
-  let(:header) { { :authorization => token_generator(user_id) } }
+  let(:header) { { 'Authorization' => "Bearer #{token_generator(user_id)}" } }
   # Invalid request subject
   subject(:invalid_request_object) { described_class.new({}) }
   # Valid request subject
@@ -13,9 +13,8 @@ RSpec.describe AuthorizeApiRequest do
   describe '#call' do
     # Returns user object when request is valid
     context 'when valid request' do
-      it 'returns user object' do
-        result = request_object.call
-        expect(result[:user_id]).to eq(user_id)
+      it 'returns the user id' do
+        expect(request_object.call).to eq(user_id)
       end
     end
 
@@ -28,7 +27,7 @@ RSpec.describe AuthorizeApiRequest do
       end
 
       context 'when token is expired' do
-        let(:header) { { :authorization => expired_token_generator(user_id) } }
+        let(:header) { { 'Authorization' => expired_token_generator(user_id) } }
         subject(:request_object) { described_class.new(header) }
 
         it 'raises ExceptionHandler::InvalidToken error' do
