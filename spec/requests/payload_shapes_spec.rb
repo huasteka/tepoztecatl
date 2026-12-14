@@ -65,7 +65,7 @@ RSpec.describe 'API payload shapes', type: :request do
     resource = json['data'].first
     expect(resource['attributes'].keys).to contain_exactly('code', 'name', 'children')
     child = resource['attributes']['children'].first
-    expect(child.keys).to include('id', 'code', 'name', 'parent_id')
+    expect(child.keys).to contain_exactly('id', 'code', 'name', 'parent_id')
     expect(child.values_at('code', 'name', 'parent_id')).to eq(['S-2', 'Shelf', storage.id])
   end
 

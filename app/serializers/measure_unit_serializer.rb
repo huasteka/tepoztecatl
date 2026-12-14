@@ -7,6 +7,6 @@
   @apiSuccess {String} data.attributes.name
   @apiSuccess {String} data.attributes.acronym
 =end
-class MeasureUnitSerializer < ActiveModel::Serializer
+class MeasureUnitSerializer < ApplicationSerializer
   attributes :name, :acronym
 end

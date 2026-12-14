@@ -7,6 +7,6 @@
   @apiSuccess {String} data.attributes.code
   @apiSuccess {String} data.attributes.name
 =end
-class SimpleItemSerializer < ActiveModel::Serializer
+class SimpleItemSerializer < ApplicationSerializer
   attributes :code, :name
 end

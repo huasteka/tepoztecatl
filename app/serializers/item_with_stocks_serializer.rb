@@ -22,23 +22,15 @@
   @apiSuccess {Number} data.relationships.stocks.data.id
   @apiSuccess {String} data.relationships.stocks.data.type
 =end
-class ItemWithStocksSerializer < ActiveModel::Serializer
+class ItemWithStocksSerializer < ApplicationSerializer
   attributes :code, :name, :input_quantity, :output_quantity
 
   attribute :input_measure_unit do
-    {
-        id: object.input_measure_unit.id,
-        name: object.input_measure_unit.name,
-        acronym: object.input_measure_unit.acronym,
-    }
+    summary(object.input_measure_unit, :name, :acronym)
   end
 
   attribute :output_measure_unit do
-    {
-        id: object.output_measure_unit.id,
-        name: object.output_measure_unit.name,
-        acronym: object.output_measure_unit.acronym,
-    }
+    summary(object.output_measure_unit, :name, :acronym)
   end
 
   has_many :stocks

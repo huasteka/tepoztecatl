@@ -15,7 +15,7 @@
   @apiSuccess {Number} data.relationships.item.data.id
   @apiSuccess {String} data.relationships.item.data.type
 =end
-class StockSerializer < ActiveModel::Serializer
+class StockSerializer < ApplicationSerializer
   attributes :quantity, :minimum_quantity
 
   belongs_to :storage

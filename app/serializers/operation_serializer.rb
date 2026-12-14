@@ -17,22 +17,15 @@
   @apiSuccess {String} data.attributes.stock.item.name
   @apiSuccess {String} data.attributes.stock.item.code
 =end
-class OperationSerializer < ActiveModel::Serializer
+class OperationSerializer < ApplicationSerializer
   attributes :operation_type, :quantity, :created_at
 
   attribute :stock do
+    stock = object.stock
     {
-        minimum_quantity: object.stock.minimum_quantity,
-        storage: {
-            id: object.stock.storage.id,
-            name: object.stock.storage.name,
-            code: object.stock.storage.code,
-        },
-        item: {
-            id: object.stock.item.id,
-            name: object.stock.item.name,
-            code: object.stock.item.code,
-        }
+      minimum_quantity: stock.minimum_quantity,
+      storage: summary(stock.storage, :name, :code),
+      item: summary(stock.item, :name, :code)
     }
   end
 end

@@ -12,6 +12,10 @@
   @apiSuccess {String} data.attributes.children.name
   @apiSuccess {Number} data.attributes.children.parent_id
 =end
-class StorageSerializer < ActiveModel::Serializer
-  attributes :code, :name, :children
+class StorageSerializer < ApplicationSerializer
+  attributes :code, :name
+
+  attribute :children do
+    object.children.map { |child| summary(child, :code, :name, :parent_id) }
+  end
 end
