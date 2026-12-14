@@ -73,7 +73,7 @@ class MeasureUnitsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def destroy
-    @measure_unit.destroy
+    @measure_unit.destroy!
     head :no_content
   end
 

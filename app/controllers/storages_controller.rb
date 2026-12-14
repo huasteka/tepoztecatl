@@ -73,7 +73,7 @@ class StoragesController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def destroy
-    @storage.destroy
+    @storage.destroy!
     head :no_content
   end
 

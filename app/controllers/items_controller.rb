@@ -73,7 +73,7 @@ class ItemsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def destroy
-    @item.destroy
+    @item.destroy!
     head :no_content
   end
 

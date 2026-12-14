@@ -15,6 +15,7 @@ module ExceptionHandler
 
     rescue_from ActiveRecord::RecordNotFound, with: :is_not_found
     rescue_from ActiveRecord::RecordInvalid, with: :is_unprocessable_entity
+    rescue_from ActiveRecord::RecordNotDestroyed, with: :is_unprocessable_entity
   end
 
   private
@@ -28,7 +29,7 @@ module ExceptionHandler
   end
 
   def is_unprocessable_entity(exception)
-    render json: ValidationErrorSerializer.new(exception).serialize(:unprocessable_content), status: :unprocessable_content
+    render json: ValidationErrorSerializer.new(exception.record, exception.message).serialize(:unprocessable_content), status: :unprocessable_content
   end
 
 end

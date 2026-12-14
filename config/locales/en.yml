@@ -29,6 +29,14 @@ en:
       unauthorized: Unauthorized request
       expired_token: Sorry, your token has expired
   activerecord:
+    attributes:
+      storage:
+        stocks: stocks
+      measure_unit:
+        input_items: input items
+        output_items: output items
+      item:
+        stocks: stocks
     errors:
       messages:
         record_invalid: "Validation failed: %{errors}"
