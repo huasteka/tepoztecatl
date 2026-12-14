@@ -1,8 +1,8 @@
 source 'https://rubygems.org'
 
-ruby '>= 2.7'
+ruby '>= 3.1'
 
-gem 'rails', '~> 6.1.0'
+gem 'rails', '~> 7.0.0'
 gem 'pg', '~> 1.5'
 # Rails < 7.1 breaks on concurrent-ruby 1.3.5+; remove after the 7.1 hop
 gem 'concurrent-ruby', '< 1.3.5'
