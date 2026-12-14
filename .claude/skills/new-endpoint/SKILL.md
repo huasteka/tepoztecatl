@@ -9,7 +9,7 @@ Reference implementation: `app/controllers/measure_units_controller.rb` + `app/s
 
 Work through each step that applies:
 
-1. **Migration** – `bundle exec rails g migration ...` (or hand-write in `db/migrate/`). Never edit an existing one. `db/schema.rb` is gitignored, so the migrations are the schema; run `bundle exec rails db:migrate` and `RAILS_ENV=test bundle exec rails db:migrate`. Back uniqueness and presence validations with a unique index and `null: false`.
+1. **Migration** – `bundle exec rails g migration ...` (or hand-write in `db/migrate/`). Never edit an existing one. `db/schema.rb` is gitignored, so the migrations are the schema; run `bundle exec rake db:migrate` and `RAILS_ENV=test bundle exec rake db:migrate`. Back uniqueness and presence validations with a unique index and `null: false`.
 2. **Model** (`app/models/`) – associations + `validates`. `belongs_to` is already required. Associations that must block a delete use `dependent: :restrict_with_error`. Operations spanning several records go in a service (`app/services/`, see `StockTransfer`); stock quantities only change through `StockMovement`.
 3. **Route** – inside `scope :api` in `config/routes.rb`, and **above** the catch-all `match "*path"` line.
 4. **Controller** – inherit `SecuredApplicationController` (JWT auth). Conventions:

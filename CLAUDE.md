@@ -12,7 +12,7 @@ The exact Ruby version is in `.ruby-version`, and the `Gemfile` requires that ex
 
 ```sh
 bundle install
-bundle exec rails db:create db:migrate
+bundle exec rake db:create db:migrate
 bundle exec rails s                       # Puma on port 3000 (PORT env overrides)
 bundle exec rspec                         # full suite (SimpleCov coverage)
 bundle exec rspec spec/requests/items_spec.rb        # single file
@@ -31,7 +31,7 @@ docker run -d --rm --name tepoz-pg --network tepoz-test \
   -e POSTGRES_USER=postgres -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine
 docker run --rm --network tepoz-test -v "$(pwd):/app" -w /app -v tepoz-bundle:/usr/local/bundle \
   -e RAILS_ENV=test -e DATABASE_HOST=tepoz-pg ruby:$(cat .ruby-version) \
-  bash -c "bundle install && bundle exec rails db:create db:migrate && bundle exec rspec"
+  bash -c "bundle install && bundle exec rake db:create db:migrate && bundle exec rspec"
 ```
 
 In Git Bash on Windows, prefix `docker run` with `MSYS_NO_PATHCONV=1` and use `$(pwd -W)`, or paths get rewritten.

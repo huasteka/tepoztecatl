@@ -39,7 +39,7 @@ default in development and test, and is required in production, together with `S
 To create the database and run the migrations:
 
 ```sh
-bundle exec rails db:create db:migrate
+bundle exec rake db:create db:migrate
 ```
 
 ## Tests

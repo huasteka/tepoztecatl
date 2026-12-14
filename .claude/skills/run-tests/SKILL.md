@@ -11,7 +11,7 @@ Argument (optional): a spec path, or `path:line` for one example. No argument = 
    - If it's down, tell the user. Options: a local Postgres, the Docker commands in `CLAUDE.md` (no local Ruby needed), or `docker compose up -d postgres-db` from the parent `ometeotl` repo (`../docker-compose.yml`). Note that container uses user `root`/`root`, so a `postgres` role with no password must exist there for the test config to work. Do not edit `config/database.yml` to work around this without asking.
 2. **Prepare the schema** (idempotent):
    ```sh
-   RAILS_ENV=test bundle exec rails db:create db:migrate
+   RAILS_ENV=test bundle exec rake db:create db:migrate
    ```
 3. **Run specs:**
    ```sh
