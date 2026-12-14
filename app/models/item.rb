@@ -6,4 +6,5 @@ class Item < ApplicationRecord
 
   validates_presence_of :code, :input_quantity, :output_quantity, :input_measure_unit, :output_measure_unit
   validates_uniqueness_of :code
+  validates :input_quantity, :output_quantity, numericality: { less_than: QUANTITY_LIMIT }, allow_nil: true
 end
