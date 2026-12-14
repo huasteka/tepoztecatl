@@ -92,7 +92,7 @@ class StoragesController < SecuredApplicationController
     parent_storage = Storage.find(params[:parent_id])
     child_storage = parent_storage.children.build(storage_params)
     parent_storage.save!
-    render json: child_storage, status: :ok
+    render json: child_storage, status: :created
   end
 
   private
