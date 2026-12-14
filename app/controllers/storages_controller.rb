@@ -59,7 +59,7 @@ class StoragesController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def update
-    @storage.update(storage_params)
+    @storage.update!(storage_params)
     head :no_content
   end
 

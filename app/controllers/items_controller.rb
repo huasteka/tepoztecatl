@@ -59,7 +59,7 @@ class ItemsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def update
-    @item.update(item_params)
+    @item.update!(item_params)
     head :no_content
   end
 
@@ -89,10 +89,7 @@ class ItemsController < SecuredApplicationController
   @apiBody {Number} output_quantity
 =end
   def item_params
-    allowed_params = params.permit(:name, :code, :input_quantity, :output_quantity)
-    allowed_params[:input_measure_unit] = MeasureUnit.find_by_id(params[:input_measure_unit_id])
-    allowed_params[:output_measure_unit] = MeasureUnit.find_by_id(params[:output_measure_unit_id])
-    allowed_params
+    params.permit(:name, :code, :input_quantity, :output_quantity, :input_measure_unit_id, :output_measure_unit_id)
   end
 
   def set_item

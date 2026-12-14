@@ -59,7 +59,7 @@ class MeasureUnitsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end  
   def update
-    @measure_unit.update(measure_unit_params)
+    @measure_unit.update!(measure_unit_params)
     head :no_content
   end
 
