@@ -1,6 +1,4 @@
 class OperationsController < SecuredApplicationController
-  include TransferService
-
   before_action :set_stock, only: [:deposit, :withdraw]
   before_action :set_stock_by_id, only: [:set_minimum_stock]
 
@@ -15,8 +13,7 @@ class OperationsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def deposit
-    create_operation(:deposit)
-    render json: @stock, status: :created
+    move_stock(:deposit)
   end
 
 =begin
@@ -30,8 +27,7 @@ class OperationsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def withdraw
-    create_operation(:withdraw)
-    render json: @stock, status: :created
+    move_stock(:withdraw)
   end
 
 =begin
@@ -64,7 +60,8 @@ class OperationsController < SecuredApplicationController
   @apiUse ErrorHandler
 =end
   def transfer
-    handle_transfer(params.expect(transfer: [ :from_storage_id, :to_storage_id, :item_id, :quantity ]))
+    transfer_params = params.expect(transfer: [ :from_storage_id, :to_storage_id, :item_id, :quantity ])
+    StockTransfer.call(**transfer_params.to_h.symbolize_keys)
     head :no_content
   end
 
@@ -94,14 +91,9 @@ class OperationsController < SecuredApplicationController
 
   private
 
-  def create_operation(type)
-    operation = Operation.create!(operation_type: type, stock: @stock, quantity: operation_params[:quantity])
-    if operation.deposit?
-      @stock.quantity += operation.quantity
-    else
-      @stock.quantity -= operation.quantity
-    end
-    @stock.save!
+  def move_stock(type)
+    StockMovement.call(stock: @stock, type: type, quantity: operation_params[:quantity])
+    render json: @stock, status: :created
   end
 
 =begin
