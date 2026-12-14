@@ -27,7 +27,7 @@ class StockTransfer
   private
 
   def stock_in(storage_id)
-    Stock.find_or_create_stock(storage_id, @item_id)
+    Stock.for(storage_id, @item_id)
   end
 
   # Opposite transfers would deadlock if each locked its own source first

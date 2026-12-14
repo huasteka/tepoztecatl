@@ -13,7 +13,7 @@ RSpec.describe 'Operation quantities', type: :request do
          headers: headers
   end
 
-  [ -5, 0, 10_000_000_000 ].each do |quantity|
+  [ -5, 0, 0.001, 10_000_000_000 ].each do |quantity|
     it "rejects a deposit of #{quantity}" do
       deposit(quantity)
 

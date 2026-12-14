@@ -12,7 +12,9 @@ class Stock < ApplicationRecord
     save!
   end
 
-  def self.find_or_create_stock(storage_id, item_id)
-    self.where(storage_id: storage_id, item_id: item_id).first_or_create!
+  # The stock of an item in a storage, created on first use. Safe under concurrency
+  # thanks to the unique index on (storage_id, item_id).
+  def self.for(storage_id, item_id)
+    find_or_create_by!(storage_id: storage_id, item_id: item_id)
   end
 end

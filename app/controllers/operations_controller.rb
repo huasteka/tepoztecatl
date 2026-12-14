@@ -104,7 +104,7 @@ class OperationsController < SecuredApplicationController
   @apiBody {Number} operation.quantity
 =end
   def set_stock
-    @stock = Stock.find_or_create_stock(operation_params[:storage_id], operation_params[:item_id])
+    @stock = Stock.for(operation_params[:storage_id], operation_params[:item_id])
   end
 
   def operation_params

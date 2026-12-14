@@ -34,6 +34,21 @@ RSpec.describe 'Concurrent stock movements' do
     expect(first.operations.count).to eq(1)
   end
 
+  it 'creates a single stock when two requests need a new one at once' do
+    storage = create(:storage)
+    both_missed = Concurrent::CyclicBarrier.new(2)
+    allow_any_instance_of(ActiveRecord::Relation).to receive(:create_or_find_by!).and_wrap_original do |original, *args|
+      both_missed.wait(2)
+      original.call(*args)
+    end
+    find = -> { Stock.for(storage.id, item.id).id }
+
+    ids = in_parallel(find, find)
+
+    expect(ids.uniq.size).to eq(1)
+    expect(Stock.where(storage_id: storage.id).count).to eq(1)
+  end
+
   it 'does not deadlock on transfers in opposite directions' do
     # Hold each transfer between its two movements long enough for the other to start
     both_withdrew = Concurrent::CyclicBarrier.new(2)

@@ -5,5 +5,10 @@ RSpec.describe MeasureUnit, type: :model do
   it { should validate_presence_of(:name) }
   it { should validate_presence_of(:acronym) }
 
-  it { should validate_uniqueness_of(:acronym) }
+  describe 'uniqueness' do
+    # The matcher saves its subject, so it must satisfy the NOT NULL columns
+    subject { build(:measure_unit) }
+
+    it { should validate_uniqueness_of(:acronym) }
+  end
 end
