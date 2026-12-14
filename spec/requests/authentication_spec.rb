@@ -20,7 +20,7 @@ RSpec.describe 'Authentication', type: :request do
   end
 
   it 'rejects a token signed with another secret with 401' do
-    get_items(JWT.encode({ user_id: user_id }, 'another-secret', 'HS256'))
+    get_items(JWT.encode({ user_id: user_id }, 'a-different-secret-of-at-least-32-bytes', 'HS256'))
 
     expect(response).to have_http_status(401)
   end
