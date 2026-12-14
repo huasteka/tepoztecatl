@@ -32,6 +32,22 @@ RSpec.describe 'Invalid updates', type: :request do
     expect(response).to have_http_status(422)
   end
 
+  it 'rejects a minimum quantity too large for the column' do
+    post "/api/operations/stocks/#{create(:stock).id}/set_minimum",
+         params: { minimum_quantity: 10_000_000_000 }, headers: headers
+
+    expect(response).to have_http_status(422)
+  end
+
+  it 'reports a missing measure unit once' do
+    post '/api/items', params: { code: 'X', input_quantity: 1, output_quantity: 1 }, headers: headers
+
+    expect(json['errors'].pluck('title')).to eq([
+      'Unidade de medida de entrada é obrigatório(a)',
+      'Unidade de medida de saída é obrigatório(a)'
+    ])
+  end
+
   it 'keeps the measure units an item update does not mention' do
     item = create(:item)
 
