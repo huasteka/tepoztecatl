@@ -24,5 +24,4 @@ end
 group :test do
   gem "shoulda-matchers"
   gem "simplecov", require: false
-  gem "simplecov_json_formatter", require: false
 end
