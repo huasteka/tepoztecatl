@@ -13,7 +13,8 @@ FROM ruby:4.0.10-alpine
 RUN apk add --no-cache build-base postgresql-dev tzdata yaml-dev
 
 ENV APP_HOME=/home/tepoztecatl/app \
-    BUNDLE_WITHOUT=test
+    BUNDLE_WITHOUT=test \
+    RAILS_ENV=production
 WORKDIR $APP_HOME
 
 COPY Gemfile Gemfile.lock .ruby-version ./

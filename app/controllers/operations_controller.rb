@@ -79,7 +79,7 @@ class OperationsController < SecuredApplicationController
   def history
     operations = Operation.joins(stock: %i[storage item]).preload(stock: %i[storage item])
     operations = operations.where(stocks: { storage_id: params[:storage_id] }) if params[:storage_id].present?
-    render_page operations.order(created_at: :desc), each_serializer: OperationSerializer
+    render_page operations.order(created_at: :desc, id: :desc), each_serializer: OperationSerializer
   end
 
   private
