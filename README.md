@@ -43,6 +43,9 @@ To create the database and run the migrations:
 bundle exec rake db:create db:migrate
 ```
 
+Every endpoint also needs a permission, such as `storage.item.read`, which zacatzontli writes to Redis under
+`auth::<user_id>`. Set `REDIS_URL` (default `redis://localhost:6379`). No entry is a 401, a missing permission a 403.
+
 ## Tests
 
 ```sh

@@ -9,6 +9,7 @@ gem "active_model_serializers", "~> 0.10.15"
 gem "will_paginate", "~> 4.0"
 gem "jwt", "~> 3.0"
 gem "rack-cors"
+gem "redis", "~> 5.4"
 gem "bootsnap", require: false
 gem "tzinfo-data", platforms: %i[windows jruby]
 
